@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════
+   CREN · Sistema de Laboratorio
+   Estilo: Propuesta 3 — Mixta Vino × Verde
+   styles1.css  (vistas de alumno)
+═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --vino:        #6B1A2E;
+  --vino-dark:   #4A1020;
+  --vino-pale:   #F7EBED;
+  --verde:       #1A5C3A;
+  --verde-dark:  #0F3D28;
+  --verde-light: #5DAA7A;
+  --verde-pale:  #E8F5EE;
+  --gold:        #C9A84C;
+  --surface:     #FAFAFA;
+  --text:        #1A1A1A;
+  --muted:       #666;
+  --border:      #E8E8E8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--surface);
+  padding-top: 0;
+}
+
+/* ─── TOPBAR ─────────────────────────────── */
+.topbar {
+  background: var(--vino-dark);
+  padding: 0 40px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-left {
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .5px;
+}
+.topbar-right { display: flex; gap: 20px; }
+.topbar-right a {
+  font-size: 11px;
+  color: rgba(255,255,255,.4);
+  text-decoration: none;
+  transition: color .2s;
+}
+.topbar-right a:hover { color: rgba(255,255,255,.8); }
+
+/* ─── NAVBAR ─────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  height: 60px;
+  background: #fff;
+  border-bottom: 2px solid var(--vino);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+}
+.nav-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Brand */
+.brand {
+  display: flex; align-items: center; gap: 14px;
+  margin-right: 40px; flex-shrink: 0;
+}
+.brand-mark {
+  width: 36px; height: 36px;
+  background: var(--vino);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-mark span {
+  font-family: 'Libre Baskerville', serif;
+  color: #fff; font-size: 16px; font-weight: 700;
+}
+.brand-text .name {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px; color: var(--vino-dark); font-weight: 700; line-height: 1.2;
+}
+.brand-text .sub {
+  font-size: 10px; color: var(--muted); letter-spacing: .5px; text-transform: uppercase;
+}
+
+/* Menú */
+.menu {
+  display: flex; gap: 4px; flex: 1;
+  height: 60px; align-items: center;
+}
+.menu-item {
+  padding: 7px 16px; font-size: 13px; color: var(--muted);
+  border-radius: 6px; cursor: pointer; transition: all .18s;
+  display: flex; align-items: center; position: relative;
+  line-height: 1; font-family: 'Outfit', sans-serif;
+}
+.menu-item:hover { color: var(--verde); background: var(--verde-pale); opacity: 1; }
+.menu-item.active { color: var(--verde-dark); font-weight: 600; }
+.menu-item.active::after {
+  content: ''; position: absolute;
+  bottom: -10px; left: 16px; right: 16px;
+  height: 2px; background: var(--verde); border-radius: 2px;
+}
+
+/* Usuario / logo pequeño */
+.usuario {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.usuario img { height: 28px; border-radius: 50%; }
+
+.logo { display: none; } /* se usa brand en su lugar */
+
+/* Logout */
+.logout-btn {
+  padding: 8px 18px;
+  background: none; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 7px;
+  font-size: 12px; font-family: 'Outfit', sans-serif;
+  cursor: pointer; transition: all .18s;
+}
+.logout-btn:hover { border-color: #bbb; color: var(--text); }
+
+/* Overlay y Dropdown (heredado del admin) */
+.overlay { display: none; }
+.dropdown { display: none; }
+
+/* ─── HERO ───────────────────────────────── */
+.hero {
+  background: linear-gradient(120deg, var(--vino-dark) 0%, var(--vino) 50%, #8C2040 100%);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+  text-align: left;
+}
+.hero::before {
+  content: ''; position: absolute;
+  right: -40px; top: -40px; width: 280px; height: 280px;
+  border-radius: 50%; background: rgba(255,255,255,.04);
+}
+.hero small {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: 'Libre Baskerville', serif !important;
+  font-size: 34px !important; color: #fff !important;
+  line-height: 1.2; margin-bottom: 10px;
+}
+.hero p {
+  font-size: 14px !important; color: rgba(255,255,255,.6) !important; line-height: 1.7;
+}
+
+/* ─── CONTENEDOR ─────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 40px;
+}
+
+/* ─── BUSCADOR ───────────────────────────── */
+.search { margin-bottom: 28px; }
+.search-container {
+  max-width: 560px;
+}
+.search input {
+  width: 100%;
+  padding: 13px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search input:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(26,92,58,.08);
+}
+
+/* ─── MATERIALES (GRID DE CARDS) ─────────── */
+.materials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--verde);
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  transform: translateY(-2px);
+}
+.card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.card button {
+  width: 100%;
+  padding: 10px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: background .18s;
+}
+.card button:hover { background: var(--verde-dark); }
+.card button:disabled {
+  background: #DDD;
+  color: #AAA;
+  cursor: not-allowed;
+}
+
+/* Scroll horizontal de materiales (alternativa) */
+.materiales-scroll {
+  display: flex; gap: 16px;
+  overflow-x: auto; padding: 10px 0 16px;
+  scroll-behavior: smooth; scroll-snap-type: x mandatory;
+}
+.materiales-scroll::-webkit-scrollbar { height: 6px; }
+.materiales-scroll::-webkit-scrollbar-thumb { background: #CCC; border-radius: 10px; }
+.card-material {
+  min-width: 240px; max-width: 240px;
+  background: #fff; border: 1px solid var(--border);
+  border-top: 3px solid var(--verde);
+  border-radius: 12px; padding: 20px;
+  flex-shrink: 0; scroll-snap-align: start;
+  transition: box-shadow .2s;
+}
+.card-material:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.card-material h3 { font-family: 'Libre Baskerville', serif; font-size: 15px; margin-bottom: 8px; }
+.card-material p  { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.card-material button {
+  width: 100%; padding: 9px; background: var(--verde);
+  color: #fff; border: none; border-radius: 7px;
+  font-size: 13px; font-family: 'Outfit', sans-serif;
+  cursor: pointer; transition: background .18s;
+}
+.card-material button:hover { background: var(--verde-dark); }
+.card-material button:disabled { background: #DDD; color: #AAA; cursor: not-allowed; }
+
+/* ─── MIS PRÉSTAMOS ──────────────────────── */
+.loans { margin-top: 8px; margin-bottom: 40px; }
+.loans h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 20px; color: var(--text);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.loan-item {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 18px; margin-bottom: 10px;
+  transition: box-shadow .2s;
+}
+.loan-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.loan-item p { font-size: 14px; color: var(--text); }
+.loan-item strong { font-weight: 600; }
+.loan-item span {
+  font-size: 12px; color: var(--verde-light);
+  background: var(--verde-pale);
+  padding: 4px 10px; border-radius: 10px; font-weight: 500;
+}
+
+/* Mensajes de validación */
+#mensaje {
+  margin-top: 12px; padding: 10px 14px;
+  border-radius: 8px; font-size: 13px;
+  animation: fadeIn .3s ease;
+}
+#mensaje.error   { background: #FFF0F0; color: #B83232; border: 1px solid #F5C0C0; }
+#mensaje.success { background: var(--verde-pale); color: var(--verde-dark); border: 1px solid #B0DCC0; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── FOOTER ─────────────────────────────── */
+.footer {
+  background: var(--verde-dark);
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+  margin-top: auto;
+}
+.footer-container {
+  max-width: 1100px; margin: auto;
+  padding: 36px 40px 24px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;
+}
+.footer h4 {
+  font-family: 'Libre Baskerville', serif;
+  color: rgba(255,255,255,.9); font-size: 13px; margin-bottom: 10px;
+}
+.footer p { line-height: 2; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  text-align: center; padding: 14px; font-size: 11px;
+}
